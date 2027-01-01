@@ -158,20 +158,12 @@ h1{font:600 clamp(25px,2.2vw,48px)/1.3 'KaiTi','Songti SC',serif;letter-spacing:
 .picker .arrow svg{width:20px;height:20px}
 section:has(.dock>button[aria-expanded=true]) nav{opacity:1;pointer-events:auto}
 #combo{color:var(--tone)}
-.gems{position:absolute;inset:0;pointer-events:none;transition:opacity .45s;z-index:3}
-.jewel{position:absolute;aspect-ratio:1;background:url(glass.webp) 0 0/200% 200%;filter:drop-shadow(3px 11px 8px #6331152b);animation:float 6s ease-in-out infinite alternate;will-change:transform}
-.jewel:nth-child(1){width:23%;right:-13%;top:4%;filter:hue-rotate(var(--hue)) drop-shadow(4px 12px 9px #67211f33);animation-delay:-2s}
-.jewel:nth-child(2){width:16%;left:-11%;top:65%;background-position:100% 0;rotate:-17deg;animation-delay:-4s}
-.jewel:nth-child(3){width:9%;left:-6%;top:6%;background-position:0 100%;animation-delay:-3s}
-.jewel:nth-child(4){width:8%;right:-9%;bottom:15%;background-position:0 100%;animation-delay:-1s}
-.jewel:nth-child(5){width:8%;left:-14%;top:57%;background-position:100% 0;rotate:8deg;animation-delay:-1.5s}
-.jewel:nth-child(6){width:12%;right:7%;bottom:-5%;background-position:100% 100%;rotate:15deg;filter:hue-rotate(var(--foil)) drop-shadow(3px 9px 5px #76461424);animation-delay:-5s}
+
 @keyframes float{from{transform:translate(0,-5%) rotate(-6deg)}to{transform:translate(4%,7%) rotate(6deg)}}
 .sheen{position:absolute;inset:3%;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
 .sheen:before{position:absolute;content:"";inset:0;background:linear-gradient(115deg,transparent 30%,#fff7df14 38%,#fffefc77 44%,transparent 47%,#fff4 51%,transparent 60%);animation:shine 10s ease-in-out infinite;transform:translateX(-110%)}
 @keyframes shine{0%{transform:translateX(-110%)}21%,100%{transform:translateX(115%)}}
 .stage:has(#wrap[hidden]) .sheen{display:none}
-main:has(canvas:active) .gems{opacity:.27}
 main:has(canvas:active) .picker{opacity:.35}
 .picker{transition:opacity .3s}
 main:has(canvas:active) nav{opacity:1}
@@ -204,17 +196,14 @@ header{padding:6px 4vw}.brand{font-size:20px}
 .picker{top:88%;left:var(--cx);gap:1vw;margin:0}.picker nav{gap:1.4vw}.picker nav button{width:10svh}
 .dock{top:88%;left:24%;white-space:nowrap;padding:2px}.dock>button,.dock #spin,.dock #pause{padding:0 1.1vw;height:34px;font-size:12px;gap:4px}.hint{font-size:12px;margin-top:3vh}
 }
-@media(prefers-reduced-motion:reduce){.jewel,.sheen:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.sheen:before{animation:none}}
 .picker #next{order:6}.picker #prev{order:1}.picker nav{order:3}
 .sheen{opacity:.65}
-.jewel:nth-child(6){bottom:-1%;right:5%}
-.jewel:nth-child(1){right:-10%}
 @media(max-width:860px),(max-aspect-ratio:1/1){
-.jewel:nth-child(1){right:-8%}
 section:has(.dock>button[aria-expanded=true]) .picker{visibility:hidden}
 .hint{font-size:14px}}
 @media(max-height:560px) and (orientation:landscape){.hint{font-size:12px}}
-@media(min-width:861px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){.jewel:nth-child(1){right:-7%}.stage{--size:43vw}}
+@media(min-width:861px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:13/10){.stage{--size:43vw}}
 @media(max-width:360px){.dock>button,.dock #spin,.dock #pause{padding:0 2.8vw}}
 
 body,button,.hint,.dock button,#kit button,.playmodes button,#combo{font-family:"Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif}
@@ -669,8 +658,8 @@ section .caption{margin:4vh 0}.caption #who{font-size:15px}
 .picker nav{gap:1.5vw}.picker nav button{width:min(7vw,13vh)}
 section .picker{margin:0 0 8vh}section .hint{font-size:12px}
 }
-@media(max-width:860px){.jewel:nth-child(5){left:-10%}}
-@media(min-width:861px) and (max-aspect-ratio:1.45){.jewel:nth-child(1){top:12%}}
+@media(max-width:860px){}
+@media(min-width:861px) and (max-aspect-ratio:1.45){}
 
 /* Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
 
@@ -786,21 +775,12 @@ section .hint:before,section .hint:after{content:"";width:10px;height:10px;backg
 main:has(canvas:active) header{opacity:1}
 .stage #wrap{filter:drop-shadow(1px 3px 3px #54311926)}
 .stage:has(#wrap:not([hidden])) canvas:first-of-type{filter:drop-shadow(2px 8px 6px #41170540) drop-shadow(0 1px 1px #34110929)}
-.jewel{translate:var(--liftX) var(--liftY)}
-.jewel:nth-child(even){translate:calc(-.7 * var(--liftX)) calc(-.7 * var(--liftY))}
-.jewel:first-child:before,.jewel:nth-child(3):before,.jewel:nth-child(4):before,.jewel:nth-child(6):before{content:"";position:absolute;inset:17%;border-radius:50%;background:radial-gradient(ellipse 32% 24% at var(--shineX) var(--shineY),#fff 1%,#fffb 13%,#fff5 37%,transparent 78%);mix-blend-mode:screen;opacity:.72}
-.stage .spill{position:absolute;pointer-events:none;z-index:-2;inset:-18%;background:radial-gradient(ellipse 8% 4% at 87% 35%,color-mix(in srgb,var(--tone) 18%,transparent),transparent),radial-gradient(ellipse 9% 3% at 88% 36%,#fffdd9aa,transparent),radial-gradient(ellipse 8% 4% at 15% 72%,#ffcd6a57,transparent),radial-gradient(ellipse 6% 3% at 15% 73%,#fffde9c9,transparent);translate:var(--liftX) var(--liftY)}
-.stage .spill:before,.stage .spill:after{position:absolute;content:"";height:7%;width:12%;border-radius:50%;border-bottom:3px solid #fffde4;box-shadow:0 4px 4px #ffbb6955,0 6px 6px #fface144,0 9px 9px #83e5f34a;transform:rotate(-33deg);filter:blur(2px);opacity:.7}
-.stage .spill:before{top:29%;right:5%}
-.stage .spill:after{bottom:22%;left:8%;transform:rotate(25deg) scale(.63)}
 .picker nav [aria-pressed=true]:after{background:linear-gradient(90deg,transparent,var(--tone) 35%,var(--tone) 65%,transparent);width:29px}
 .dock{box-shadow:0 3px 5px #90422407,0 10px 22px #6441230b,inset 0 1px 1px #fff,inset 0 -2px 3px #bc8c7712}
 #sound svg{transition:transform .25s}
 #sound[aria-pressed=false] svg{transform:rotate(-7deg)}
-@media(prefers-reduced-motion:reduce){.stage:after,.dock,.jewel,.face,.stage{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.stage:after,.dock,.face,.stage{transition:none!important}}
 .stage.pressed:after{box-shadow:0 1px 3px #936c4530,2px 6px 7px #64301a18,6px 12px 21px #784a351c;transition-duration:.12s}
-.stage.pressed .gems{opacity:.45}
-.stage .gems{transition:opacity .45s}
 .stage:after{inset:4.5%;border-radius:11%;background:linear-gradient(145deg,#fffefa4d,#fffbf514 55%,#fffdfa42);box-shadow:0 5px 6px #8d633910,4px 14px 22px #79462613,7px 26px 35px #94654c18}
 .stage #wrap{filter:drop-shadow(1px 4px 3px #57331e17)}
 .sheen{border-radius:11%;inset:5%;opacity:.4}
@@ -1214,7 +1194,7 @@ picker.className='picker'
 picker.append($('nav'))
 section.append(picker)
 
-stage.insertAdjacentHTML('beforeend','<div class="spill" aria-hidden="true"></div><div class="sheen"></div><div class="gems" aria-hidden="true">'+('<div class="jewel"></div>').repeat(6)+'</div>')
+stage.insertAdjacentHTML('beforeend','<div class="sheen"></div>')
 let compact=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)'),wide=matchMedia('(max-height:560px) and (orientation:landscape)')
 section.append(hint)
 
@@ -1230,7 +1210,6 @@ function dressScene(){document.title=list[index][0];
 
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  $('#who').animate([{opacity:0,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:450,easing:'ease-out'})
- $('.gems').animate([{opacity:0,scale:'.8'},{opacity:1,scale:'1.045',offset:.65},{opacity:1,scale:'1'}],{duration:700,easing:'ease-out'})
 }
 function touchPoint(e){
  const rect=stage.getBoundingClientRect(),m=new DOMMatrix(getComputedStyle(stage).transform),s=parseFloat(getComputedStyle(cv).scale)||1
